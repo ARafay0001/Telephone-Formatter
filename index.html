@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        main {
+            text-align: center;
+            margin: 100px auto;
+            font-size: 20px;
+        }
+        input {
+            height: 32px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <input type="text" maxlength="16" id="">
+        <p>+ (123) - 456789</p>
+    </main>
+
+    <script>
+        const input = document.querySelector("input")
+        let previous
+        input.addEventListener('input', (e)=> {
+            if (input.value.length === 4 && previous < input.value) {
+                const fourthValue = input.value[input.value.length - 1 ]
+                input.value = `+ (${input.value.substring(0, 3)}) - ${fourthValue}`
+            }
+            previous = input.value
+        })
+
+
+    </script>
+</body>
+</html>
